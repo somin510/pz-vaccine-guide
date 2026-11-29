@@ -1,0 +1,166 @@
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>모드 구독 체크리스트</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap">
+<style>
+:root{--paper:#f3f6f9;--surface:#fff;--sunk:#e7edf4;--ink:#0e1720;--ink2:#4b5c6e;--ink3:#7b8b9b;
+--rule:#ccd7e3;--blue:#14509b;--blue-soft:#dde8f7;--green:#15663f;--green-soft:#daeee3;
+--crimson:#a81f2d;--crimson-soft:#fae1e3;--hero:#0a1117;
+--f:"IBM Plex Sans KR",system-ui,sans-serif;--m:"IBM Plex Mono",ui-monospace,monospace}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+--paper:#0b1116;--surface:#141c24;--sunk:#101821;--ink:#e9eff6;--ink2:#95a6b8;--ink3:#6e7f91;
+--rule:#263340;--blue:#6fabf2;--blue-soft:#122840;--green:#70c998;--green-soft:#12281c;
+--crimson:#f08b90;--crimson-soft:#2d1619;color-scheme:dark}}
+:root[data-theme="dark"]{--paper:#0b1116;--surface:#141c24;--sunk:#101821;--ink:#e9eff6;--ink2:#95a6b8;
+--ink3:#6e7f91;--rule:#263340;--blue:#6fabf2;--blue-soft:#122840;--green:#70c998;--green-soft:#12281c;
+--crimson:#f08b90;--crimson-soft:#2d1619;color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);font-family:var(--f);font-size:16px;line-height:1.7;margin:0}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:20;background:var(--hero)}
+.wrap{max-width:50rem;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));
+padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 4rem}
+.hero{background:var(--hero);color:#eef3f8;margin-top:calc(-1 * env(safe-area-inset-top,0px));
+padding-top:calc(env(safe-area-inset-top,0px) + 2.2rem);padding-bottom:1.9rem}
+.hero-in{max-width:50rem;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));
+padding-right:max(16px,env(safe-area-inset-right,0px))}
+.hero h1{margin:0;font-size:clamp(1.5rem,5vw,2.1rem);font-weight:700;letter-spacing:-.01em}
+.hero p{margin:.6rem 0 0;color:#aebdcb;font-size:.95rem}
+.stat{display:flex;gap:1.8rem;margin-top:1.3rem;font-family:var(--m);font-size:.78rem;color:#8ea2b4;
+padding-top:.9rem;border-top:1px solid rgba(255,255,255,.16);flex-wrap:wrap}
+.stat b{color:#eef3f8;font-size:1.15rem;display:block}
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:19;background:var(--paper);
+border-bottom:1px solid var(--rule);padding:.7rem 0;margin-bottom:1.3rem}
+.bar-in{max-width:50rem;margin:0 auto;display:flex;align-items:center;gap:.9rem;
+padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.prog{flex:1;height:8px;background:var(--sunk);border-radius:4px;overflow:hidden;min-width:0}
+.prog i{display:block;height:100%;width:0;background:var(--green)}
+.cnt{font-family:var(--m);font-size:.84rem;color:var(--ink2);white-space:nowrap}
+button{font-family:var(--f);font-size:.8rem;border:1px solid var(--rule);background:var(--surface);
+color:var(--ink2);border-radius:4px;padding:.3rem .6rem;cursor:pointer}
+button:hover{color:var(--ink)}
+h2{font-size:1rem;margin:1.8rem 0 .6rem;display:flex;align-items:center;gap:.6rem}
+h2::after{content:"";flex:1;height:1px;background:var(--rule)}
+h2 span{font-family:var(--m);font-size:.74rem;color:var(--ink3);font-weight:500}
+ul{list-style:none;margin:0;padding:0;display:grid;gap:.4rem}
+li{background:var(--surface);border:1px solid var(--rule);border-radius:5px;
+display:grid;grid-template-columns:auto 1fr auto auto;gap:.7rem;align-items:center;padding:.6rem .8rem}
+li.done{opacity:.55;background:var(--green-soft);border-color:var(--green)}
+li input{width:1.15rem;height:1.15rem;accent-color:#15663f;cursor:pointer;margin:0}
+.t{min-width:0}
+.t a{color:var(--ink);text-decoration:none;font-weight:600;font-size:.94rem;overflow-wrap:anywhere}
+.t a:hover{color:var(--blue);text-decoration:underline}
+.t small{display:block;color:var(--ink2);font-size:.79rem;margin-top:.1rem}
+.sz{font-family:var(--m);font-size:.75rem;color:var(--ink3);white-space:nowrap}
+.go{font-family:var(--m);font-size:.73rem;background:var(--blue-soft);color:var(--blue);
+border:1px solid var(--blue);border-radius:3px;padding:.18rem .45rem;text-decoration:none;white-space:nowrap}
+.note{border:1px solid var(--rule);border-left:4px solid var(--blue);background:var(--blue-soft);
+border-radius:0 5px 5px 0;padding:.9rem 1.1rem;margin:0 0 1rem;font-size:.91rem}
+.note.warn{border-left-color:var(--crimson);background:var(--crimson-soft)}
+.note p{margin:0 0 .45rem}.note p:last-child{margin:0}
+@media (max-width:470px){li{grid-template-columns:auto 1fr auto}.sz{display:none}}
+</style>
+<header class="hero"><div class="hero-in"><h1>모드 구독 체크리스트</h1>
+<p>항목을 눌러 Steam 창작마당에서 <b>구독</b>하세요. 체크 표시는 이 브라우저에 저장됩니다.</p>
+<div class="stat"><div><b>43</b>받을 것</div><div><b>800</b>MB 예상</div><div><b>2</b>해지할 것</div></div>
+</div></header>
+<div class="bar"><div class="bar-in"><div class="prog"><i id="pi"></i></div><div class="cnt" id="pc">0 / 45</div><button id="rs">초기화</button></div></div>
+<div class="wrap">
+<div class="note warn"><p><b>여친분도 똑같이 구독해야 합니다.</b> 서버 모드 목록과 클라이언트가 안 맞으면 접속이 막힙니다. 이 페이지를 그대로 보내주시면 됩니다.</p></div>
+<div class="note"><p><b>구독 순서는 상관없습니다.</b> 로드 순서는 서버 설정에서 따로 잡습니다.</p><p>창작마당 페이지가 열리면 초록색 <b>구독</b> 버튼만 누르면 됩니다.</p></div>
+<h2>지도 · 편의 <span>4</span></h2><ul>
+<li data-id="3342110208"><input type="checkbox"><div class="t"><a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3342110208" target="_blank" rel="noopener">[B42/41] WorldMap Name Symbols</a></div><span class="sz">1.7 MB</span><a class="go" href="https://steamcommunity.com/sharedfiles/filedetails/?id=3342110208" target="_blank" rel="noopener">열기</a></li>
+<li data-id="3418030724"><input type="checkbox"><div class="t"><a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3418030724" target="_blank" rel="noopener">Visited building auto marker</a></div><span class="sz">0.0 MB</span><a class="go" href="https://steamcommunity.com/sharedfiles/filedetails/?id=3418030724" target="_blank" rel="noopener">열기</a></li>
+<li data-id="3780688809"><input type="checkbox"><div class="t"><a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3780688809" target="_blank" rel="noopener">Context Menu Cleanup</a></div><span class="sz">0.1 MB</span><a class="go" href="https://steamcommunity.com/sharedfiles/filedetails/?id=3780688809" target="_blank" rel="noopener">열기</a></li>
+<li data-id="3778709615"><input type="checkbox"><div class="t"><a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3778709615" target="_blank" rel="noopener">[B42.20/B42.21] Simple Belt Flashlight+ (Better Flashlights Compatible)</a></div><span class="sz">1.0 MB</span><a class="go" href="https://steamcommunity.com/sharedfiles/filedetails/?id=3778709615" target="_blank" rel="noopener">열기</a></li>
+</ul>
+<h2>방독면 <span>5</span></h2><ul>
+<li data-id="3365778067"><input type="checkbox"><div class="t"><a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3365778067" target="_blank" rel="noopener">[b42.20/B41]Gas mask breathing sound</a></div><span class="sz">0.9 MB</span><a class="go" href="https://steamcommunity.com/sharedfiles/filedetails/?id=3365778067" target="_blank" rel="noopener">열기</a></li>
+<li data-id="3748533890"><input type="checkbox"><div class="t"><a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3748533890" target="_blank" rel="noopener">Gas Mask Indicator</a></div><span class="sz">1.0 MB</span><a class="go" href="https://steamcommunity.com/sharedfiles/filedetails/?id=3748533890" target="_blank" rel="noopener">열기</a></li>
+<li data-id="3731723471"><input type="checkbox"><div class="t"><a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3731723471" target="_blank" rel="noopener">Glasses With Gas Masks</a></div><span class="sz">0.5 MB</span><a class="go" href="https://steamcommunity.com/sharedfiles/filedetails/?id=3731723471" target="_blank" rel="noopener">열기</a></li>
+<li data-id="3727227897"><input type="checkbox"><div class="t"><a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3727227897" target="_blank" rel="noopener">[B42.17+] Improvised GasMask Filter Easy Swap</a></div><span class="sz">0.1 MB</span><a class="go" href="https://steamcommunity.com/sharedfiles/filedetails/?id=3727227897" target="_blank" rel="noopener">열기</a></li>
+<li data-id="3731771123"><input type="checkbox"><div class="t"><a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3731771123" target="_blank" rel="noopener">Slow Gas Mask Filters [B42]</a></div><span class="sz">1.6 MB</span><a class="go" href="https://steamcommunity.com/sharedfiles/filedetails/?id=3731771123" target="_blank" rel="noopener">열기</a></li>
+</ul>
+<h2>좀비 · 난이도 <span>5</span></h2><ul>
+<li data-id="3796669056"><input type="checkbox"><div class="t"><a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3796669056" target="_blank" rel="noopener">The Mutants</a><small>특수 좀비 6종</small></div><span class="sz">4.9 MB</span><a class="go" href="https://steamcommunity.com/sharedfiles/filedetails/?id=3796669056" target="_blank" rel="noopener">열기</a></li>
+<li data-id="3396446795"><input type="checkbox"><div class="t"><a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3396446795" target="_blank" rel="noopener">Moodle Framework</a><small>The Mutants 권장 — 로드 순서에서 반드시 위에</small></div><span class="sz">0.2 MB</span><a class="go" href="https://steamcommunity.com/sharedfiles/filedetails/?id=3396446795" target="_blank" rel="noopener">열기</a></li>
+<li data-id="3819333386"><input type="checkbox"><div class="t"><a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3819333386" target="_blank" rel="noopener">Absolute Zombie Type</a></div><span class="sz">0.2 MB</span><a class="go" href="https://steamcommunity.com/sharedfiles/filedetails/?id=3819333386" target="_blank" rel="noopener">열기</a></li>
+<li data-id="3732507269"><input type="checkbox"><div class="t"><a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3732507269" target="_blank" rel="noopener">Modpack Zombie Variants</a></div><span class="sz">0.2 MB</span><a class="go" href="https://steamcommunity.com/sharedfiles/filedetails/?id=3732507269" target="_blank" rel="noopener">열기</a></li>
+<li data-id="3789934624"><input type="checkbox"><div class="t"><a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3789934624" target="_blank" rel="noopener">MaD&#x27;s Awesome Zombie Loot [Build 42]</a></div><span class="sz">0.3 MB</span><a class="go" href="https://steamcommunity.com/sharedfiles/filedetails/?id=3789934624" target="_blank" rel="noopener">열기</a></li>
+</ul>
+<h2>레전더리 시리즈 <span>10</span></h2><ul>
+<li data-id="3538353228"><input type="checkbox"><div class="t"><a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3538353228" target="_blank" rel="noopener">Legendary Backpacks</a></div><span class="sz">160.3 MB</span><a class="go" href="https://steamcommunity.com/sharedfiles/filedetails/?id=3538353228" target="_blank" rel="noopener">열기</a></li>
+<li data-id="3689524052"><input type="checkbox"><div class="t"><a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3689524052" target="_blank" rel="noopener">Legendary Tactical Weapons</a></div><span class="sz">71.6 MB</span><a class="go" href="https://steamcommunity.com/sharedfiles/filedetails/?id=3689524052" target="_blank" rel="noopener">열기</a></li>
+<li data-id="3669469283"><input type="checkbox"><div class="t"><a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3669469283" target="_blank" rel="noopener">Legendary Professions and Traits</a></div><span class="sz">8.7 MB</span><a class="go" href="https://steamcommunity.com/sharedfiles/filedetails/?id=3669469283" target="_blank" rel="noopener">열기</a></li>
+<li data-id="3668370011"><input type="checkbox"><div class="t"><a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3668370011" target="_blank" rel="noopener">Legendary Katana Wakizashi</a></div><span class="sz">25.7 MB</span><a class="go" href="https://steamcommunity.com/sharedfiles/filedetails/?id=3668370011" target="_blank" rel="noopener">열기</a></li>
+<li data-id="3580577925"><input type="checkbox"><div class="t"><a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3580577925" target="_blank" rel="noopener">Legendary Naginata</a></div><span class="sz">13.1 MB</span><a class="go" href="https://steamcommunity.com/sharedfiles/filedetails/?id=3580577925" target="_blank" rel="noopener">열기</a></li>
+<li data-id="3560352772"><input type="checkbox"><div class="t"><a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3560352772" target="_blank" rel="noopener">Legendary Satchel</a></div><span class="sz">14.0 MB</span><a class="go" href="https://steamcommunity.com/sharedfiles/filedetails/?id=3560352772" target="_blank" rel="noopener">열기</a></li>
+<li data-id="3558839307"><input type="checkbox"><div class="t"><a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3558839307" target="_blank" rel="noopener">Legendary DuffelBag</a></div><span class="sz">20.2 MB</span><a class="go" href="https://steamcommunity.com/sharedfiles/filedetails/?id=3558839307" target="_blank" rel="noopener">열기</a></li>
+<li data-id="3552050880"><input type="checkbox"><div class="t"><a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3552050880" target="_blank" rel="noopener">Legendary Fanny Pack</a></div><span class="sz">10.5 MB</span><a class="go" href="https://steamcommunity.com/sharedfiles/filedetails/?id=3552050880" target="_blank" rel="noopener">열기</a></li>
+<li data-id="3549294472"><input type="checkbox"><div class="t"><a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3549294472" target="_blank" rel="noopener">Legendary Cap</a></div><span class="sz">15.7 MB</span><a class="go" href="https://steamcommunity.com/sharedfiles/filedetails/?id=3549294472" target="_blank" rel="noopener">열기</a></li>
+<li data-id="3839817944"><input type="checkbox"><div class="t"><a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3839817944" target="_blank" rel="noopener">Legendary Utility Loot</a><small>백신을 루팅으로 얻는 모드</small></div><span class="sz">8.2 MB</span><a class="go" href="https://steamcommunity.com/sharedfiles/filedetails/?id=3839817944" target="_blank" rel="noopener">열기</a></li>
+</ul>
+<h2>의상 <span>3</span></h2><ul>
+<li data-id="3429790870"><input type="checkbox"><div class="t"><a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3429790870" target="_blank" rel="noopener">Tomb&#x27;s Player Body Overhaul</a><small>Tomb&#x27;s Wardrobe 필수 의존성</small></div><span class="sz">48.1 MB</span><a class="go" href="https://steamcommunity.com/sharedfiles/filedetails/?id=3429790870" target="_blank" rel="noopener">열기</a></li>
+<li data-id="3431734923"><input type="checkbox"><div class="t"><a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3431734923" target="_blank" rel="noopener">Tomb&#x27;s Player Body Overhaul - Compatibility</a><small>Tomb&#x27;s Wardrobe 필수 의존성</small></div><span class="sz">25.5 MB</span><a class="go" href="https://steamcommunity.com/sharedfiles/filedetails/?id=3431734923" target="_blank" rel="noopener">열기</a></li>
+<li data-id="3616536783"><input type="checkbox"><div class="t"><a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3616536783" target="_blank" rel="noopener">Tomb&#x27;s Wardrobe - Alternative</a><small>용량 큼 (329MB)</small></div><span class="sz">314.0 MB</span><a class="go" href="https://steamcommunity.com/sharedfiles/filedetails/?id=3616536783" target="_blank" rel="noopener">열기</a></li>
+</ul>
+<h2>개 · 가축 <span>5</span></h2><ul>
+<li data-id="3740052292"><input type="checkbox"><div class="t"><a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3740052292" target="_blank" rel="noopener">Companion Dogs [ALPHA]</a><small>Livestock Guardians 필수 의존성</small></div><span class="sz">33.3 MB</span><a class="go" href="https://steamcommunity.com/sharedfiles/filedetails/?id=3740052292" target="_blank" rel="noopener">열기</a></li>
+<li data-id="3791350747"><input type="checkbox"><div class="t"><a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3791350747" target="_blank" rel="noopener">CD: Livestock Guardians</a></div><span class="sz">3.5 MB</span><a class="go" href="https://steamcommunity.com/sharedfiles/filedetails/?id=3791350747" target="_blank" rel="noopener">열기</a></li>
+<li data-id="3786854702"><input type="checkbox"><div class="t"><a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3786854702" target="_blank" rel="noopener">Animal Fix - Livestock Stability [B42]</a></div><span class="sz">0.3 MB</span><a class="go" href="https://steamcommunity.com/sharedfiles/filedetails/?id=3786854702" target="_blank" rel="noopener">열기</a></li>
+<li data-id="3783623999"><input type="checkbox"><div class="t"><a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3783623999" target="_blank" rel="noopener">Livestock Panel Plus</a></div><span class="sz">0.5 MB</span><a class="go" href="https://steamcommunity.com/sharedfiles/filedetails/?id=3783623999" target="_blank" rel="noopener">열기</a></li>
+<li data-id="3823257414"><input type="checkbox"><div class="t"><a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3823257414" target="_blank" rel="noopener">Expanded Animal Husbandry</a></div><span class="sz">6.2 MB</span><a class="go" href="https://steamcommunity.com/sharedfiles/filedetails/?id=3823257414" target="_blank" rel="noopener">열기</a></li>
+</ul>
+<h2>농사 · 낚시 <span>3</span></h2><ul>
+<li data-id="3778461842"><input type="checkbox"><div class="t"><a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3778461842" target="_blank" rel="noopener">[B42] Fair Farming - Crop Timings &amp; Compost Fix</a></div><span class="sz">0.0 MB</span><a class="go" href="https://steamcommunity.com/sharedfiles/filedetails/?id=3778461842" target="_blank" rel="noopener">열기</a></li>
+<li data-id="3470852353"><input type="checkbox"><div class="t"><a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3470852353" target="_blank" rel="noopener">[B42/41] Improved Farming Info Window</a></div><span class="sz">0.2 MB</span><a class="go" href="https://steamcommunity.com/sharedfiles/filedetails/?id=3470852353" target="_blank" rel="noopener">열기</a></li>
+<li data-id="3780987954"><input type="checkbox"><div class="t"><a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3780987954" target="_blank" rel="noopener">Vanilla Fishing Fix</a></div><span class="sz">0.5 MB</span><a class="go" href="https://steamcommunity.com/sharedfiles/filedetails/?id=3780987954" target="_blank" rel="noopener">열기</a></li>
+</ul>
+<h2>대장장이 <span>2</span></h2><ul>
+<li data-id="3783669219"><input type="checkbox"><div class="t"><a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3783669219" target="_blank" rel="noopener">Blacksmithing for MP</a></div><span class="sz">2.1 MB</span><a class="go" href="https://steamcommunity.com/sharedfiles/filedetails/?id=3783669219" target="_blank" rel="noopener">열기</a></li>
+<li data-id="3581691478"><input type="checkbox"><div class="t"><a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3581691478" target="_blank" rel="noopener">More Blacksmithing!</a></div><span class="sz">0.1 MB</span><a class="go" href="https://steamcommunity.com/sharedfiles/filedetails/?id=3581691478" target="_blank" rel="noopener">열기</a></li>
+</ul>
+<h2>건축 · 배관 <span>4</span></h2><ul>
+<li data-id="3780532913"><input type="checkbox"><div class="t"><a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3780532913" target="_blank" rel="noopener">Nick&#x27;s Sledgehammer Fix</a></div><span class="sz">0.1 MB</span><a class="go" href="https://steamcommunity.com/sharedfiles/filedetails/?id=3780532913" target="_blank" rel="noopener">열기</a></li>
+<li data-id="3782920935"><input type="checkbox"><div class="t"><a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3782920935" target="_blank" rel="noopener">Nick&#x27;s Inventory Selection Fix</a><small>LG Extended Plumbing 필수 의존성</small></div><span class="sz">0.1 MB</span><a class="go" href="https://steamcommunity.com/sharedfiles/filedetails/?id=3782920935" target="_blank" rel="noopener">열기</a></li>
+<li data-id="3779561845"><input type="checkbox"><div class="t"><a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3779561845" target="_blank" rel="noopener">LG Extended Plumbing</a></div><span class="sz">1.4 MB</span><a class="go" href="https://steamcommunity.com/sharedfiles/filedetails/?id=3779561845" target="_blank" rel="noopener">열기</a></li>
+<li data-id="3843805880"><input type="checkbox"><div class="t"><a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3843805880" target="_blank" rel="noopener">Rossilandia: Correcao de desempenho do LG Extended Plumbing</a><small>LG Extended Plumbing 서버 성능 패치</small></div><span class="sz">0.0 MB</span><a class="go" href="https://steamcommunity.com/sharedfiles/filedetails/?id=3843805880" target="_blank" rel="noopener">열기</a></li>
+</ul>
+<h2>차량 <span>1</span></h2><ul>
+<li data-id="3615957778"><input type="checkbox"><div class="t"><a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3615957778" target="_blank" rel="noopener">[B42] KI5 Vehicles Repair Fix</a><small>KI5 차량 수리 복구 — 사실상 필수</small></div><span class="sz">0.5 MB</span><a class="go" href="https://steamcommunity.com/sharedfiles/filedetails/?id=3615957778" target="_blank" rel="noopener">열기</a></li>
+</ul>
+<h2>특성 <span>1</span></h2><ul>
+<li data-id="3799050151"><input type="checkbox"><div class="t"><a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3799050151" target="_blank" rel="noopener">More Traits Definitive Edition</a></div><span class="sz">2.8 MB</span><a class="go" href="https://steamcommunity.com/sharedfiles/filedetails/?id=3799050151" target="_blank" rel="noopener">열기</a></li>
+</ul>
+<h2>구독 해지 <span>2</span></h2>
+<div class="note warn"><p>아래 둘은 <b>서버에서 뺐습니다.</b> 구독을 유지해도 접속엔 지장 없지만 용량만 차지합니다.</p></div><ul>
+<li data-id="3615135168" data-unsub="1"><input type="checkbox"><div class="t"><a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3615135168" target="_blank" rel="noopener">Zombie Virus Vaccine [B42.14 to B42.22 - SP/MP]</a><small>구독 해지 대상</small></div><span class="sz">79.8 MB</span><a class="go" href="https://steamcommunity.com/sharedfiles/filedetails/?id=3615135168" target="_blank" rel="noopener">열기</a></li>
+<li data-id="3836902315" data-unsub="1"><input type="checkbox"><div class="t"><a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3836902315" target="_blank" rel="noopener">B42 Better Zombie Drops</a><small>구독 해지 대상</small></div><span class="sz">1.5 MB</span><a class="go" href="https://steamcommunity.com/sharedfiles/filedetails/?id=3836902315" target="_blank" rel="noopener">열기</a></li>
+</ul></div>
+<script>
+(function(){
+ var K="pzsub1", s={};
+ try{ s=JSON.parse(localStorage.getItem(K)||"{}"); }catch(e){ s={}; }
+ var lis=[].slice.call(document.querySelectorAll("li[data-id]"));
+ function save(){ try{ localStorage.setItem(K,JSON.stringify(s)); }catch(e){} }
+ function paint(){
+   var n=0;
+   lis.forEach(function(l){
+     var on=!!s[l.getAttribute("data-id")];
+     l.classList.toggle("done",on);
+     l.querySelector("input").checked=on;
+     if(on){ n++; }
+   });
+   document.getElementById("pc").textContent=n+" / "+lis.length;
+   document.getElementById("pi").style.width=(lis.length? n/lis.length*100 : 0)+"%";
+ }
+ lis.forEach(function(l){
+   l.querySelector("input").addEventListener("change",function(){
+     var id=l.getAttribute("data-id");
+     if(this.checked){ s[id]=1; } else { delete s[id]; }
+     save(); paint();
+   });
+ });
+ document.getElementById("rs").addEventListener("click",function(){ s={}; save(); paint(); });
+ paint();
+})();
+</script>
